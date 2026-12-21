@@ -2,7 +2,7 @@
 
 ## Software
 
-`studio check` creates isolated state, cache, model-store, and lock directories. It runs unit tests, profile/hash checks, cache recovery, recipe checks, and all 14 UI routes. The package workflow runs this command from outside the checkout after a regular wheel install.
+`studio check` sets up separate directories for state, cache, model-store and lock. Then it runs the unit tests, as well as profile/hash checks, cache recovery, recipe checks and all 14 UI routes. This command is invoked by the package workflow after a normal wheel installation, from outside the checkout.
 
 ```bash
 python -m build
@@ -16,9 +16,9 @@ studio verify
 
 ## Native runtime
 
-Build with `studio native` or `studio native --cuda`. `studio doctor --require native` loads the libraries and reports the native identity. The native CPU CI job builds from the packaged bridge sources.
+You can build using `studio native` or `studio native --cuda`. Then `studio doctor --require native` will load those libraries and report back the native identity. The native CPU CI job builds from the packaged bridge sources.
 
-`tests/native_fleet_smoke.py --model NAME --output FILE` performs generation, intervention, and reset checks. Use `--gpu-layers N` to test an explicit offload split.
+`tests/native_fleet_smoke.py --model NAME --output FILE` will run generation, intervention and reset checks. You can also specify `--gpu-layers N` to test with an explicit offload split.
 
 ## Persona runtime
 
@@ -28,12 +28,12 @@ python tests/persona_fleet_smoke.py --model NAME --device CUDA --precision bf16 
 python tests/persona_fleet_smoke.py --model NAME --device CUDA --precision nf4 --output nf4.json
 ```
 
-These tests require the selected local adapter. They verify generation, storage-precision injection error, and reset logits. The output records the actual device, precision, ABI, and source hashes.
+These tests use the locally selected adapter and check that generation, storage-precision injection error, and reset logits work as expected. The results of the tests include which device was actually used, the precision, the ABI, and the hashes of the sources.
 
 ## Training and benchmark
 
-`tests/optimizer_resume_smoke.py` compares an interrupted tiny LoRA run with an uninterrupted run. `tests/qlora_gpu_smoke.py` exercises the NF4 loader and production trainer on CUDA. `studio demo --train` creates a local fixture for the benchmark.
+The test `tests/optimizer_resume_smoke.py` is a comparison between a tiny LoRA run that gets interrupted and then resumed, and one that doesn't get interrupted. The test `tests/qlora_gpu_smoke.py` exercises the NF4 loader and the production trainer on CUDA. And `studio demo --train` creates the local fixture to benchmark against.
 
-Run `studio benchmark --model-root PATH --only MODEL --output-root RESULTS` to produce baseline and adapted generations, held-out NLL, and reports. A second invocation with the same identity resumes the result set. Changed sampler/data/model/code inputs require a new output directory.
+You can run `studio benchmark --model-root PATH --only MODEL --output-root RESULTS` to get the baseline and adapted generations, held-out NLL, and reports. Then you can run it again with the same identity to resume the result set. If you change the sampler/data/model/code you need a new output directory.
 
-`tests/ui_persona_cuda_smoke.py` exercises the actual sidebar load action. `tests/persona_direction_smoke.py` fits a direction, reloads its bank, and validates CUDA NF4 generation under that control. Both accept `--model NAME --output FILE`.
+The file `tests/ui_persona_cuda_smoke.py` tests the action of actually loading the sidebar. The file `tests/persona_direction_smoke.py` tests fitting a direction, then reloading its bank, and generating CUDA NF4 under that direction's control. Both take `--model NAME --output FILE` as arguments.

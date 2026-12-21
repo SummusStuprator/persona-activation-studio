@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Run `studio check` for model-free checks. Use `studio doctor --require core` and add `--require native`, `--require train` or `--require scrape` as needed. Doctor checks availability, not account authentication or scientific validity.
+To run the model-free checks, use `studio check`. You can also run `studio doctor --require core` and then add `--require native`, `--require train` and/or `--require scrape` as appropriate. The doctor only checks that these things are available, not that you are authenticated with an account or that anything is actually true.
 
 | Symptom | Action |
 |---|---|
@@ -24,6 +24,6 @@ Run `studio check` for model-free checks. Use `studio doctor --require core` and
 | Hell output repetitive/empty | Inspect token budget/stop reason; lower dose. Reasoning shares the answer budget. This is not greater-pain evidence |
 | Collection incomplete/stopped | Inspect Jobs/status/session validity; respect restrictions and limits |
 
-Jobs stops selected subprocesses; Chat has a separate live-generation stop control. Synchronous lab operations are bounded but do not currently have the same stop button.
+Jobs can stop some of the selected subprocesses. Chat does have a separate stop control for live generation. The synchronous lab operations are bounded, but they don't currently have a stop button.
 
 Before reporting, remove secrets/private text/workstation paths. Include version, OS, exact command, redacted error and synthetic input. Never upload the entire workspace.
