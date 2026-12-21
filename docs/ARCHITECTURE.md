@@ -2,28 +2,28 @@
 
 ## Components
 
-`persona.x_scraper` collects posts and reply parents. `persona.dataset_builder` groups conversations, normalizes participants, removes duplicates, and writes isolated splits. `persona.trainer_v4` trains LoRA adapters with capability replay and checkpoint gates. `persona.benchmark` compares adapters and their base models.
+The `persona.x_scraper` module is used to scrape posts and their corresponding reply parents. Then `persona.dataset_builder` takes these conversations, groups them, normalizes the participants, removes duplicates and writes out isolated splits. With `persona.trainer_v4`, we can train LoRA adapters, using capability replay and checkpoint gates. Finally, `persona.benchmark` can be used to compare the adapters with their base models.
 
-`studio_app` renders the interface. `isolated_engine` owns a model worker through authenticated local IPC. GGUF workers call the native residual bridge; persona workers use decoder hooks in Transformers/PEFT. The web process does not own model tensors.
+The `studio_app` is what renders the UI. The `isolated_engine` has a model worker (via authenticated local IPC) and that's where the GGUF workers call the native residual bridge, and where the persona workers use the decoder hooks in Transformers/PEFT. The web process does not own the model tensors.
 
 ## Execution
 
-A per-user launch lock serializes startup. A model lock is held by one worker or training job. Lock files are released by the operating system when their process exits. `STUDIO_LOCK_DIR` provides an explicit lock namespace.
+The per-user launch lock ensures that only one process is started up at a time. The lock is a model lock, meaning it is held by one of the worker/training jobs. When the process that holds the lock exits, the lock file is released by the operating system. The `STUDIO_LOCK_DIR` environment variable can be used to specify a lock directory.
 
-GGUF Auto estimates available VRAM and retries lower offload after load failures. Persona Auto chooses BF16, NF4, then CPU. Explicit modes retain their selected device/precision. Every load checks host-memory reserve; long operations check available RAM at example/token boundaries.
+GGUF Auto will guess how much VRAM is available and try to offload less after a load failure. Persona Auto will choose BF16, then NF4, then CPU. If an explicit mode is chosen, it will stick with that device/precision. All loads will check for host-memory to reserve. Longer operations (like examples, or tokens) will check for available RAM at those boundaries.
 
-Live generation records prompt, sampler, token IDs, logits-derived measurements, controls, injection layers, activation projections, and stop reason. Intervention cleanup and cache reset run on completion and failure.
+The live generation includes the prompt, the sampler, the token IDs, the logits (and derived measurements), the controls, the injection layers, the activation projections and the stop reason. On completion (and failure) we run the intervention cleanup and cache reset.
 
 ## Identity
 
-Persona identity hashes base, adapter, and tokenizer contents, then binds the source identity to the inference ABI. The ABI records device, quantization, numerical precision, relevant ML versions, and backend code. GGUF runtime identity hashes all deployed shared libraries. Stored arrays have separate SHA-256 checks.
+The persona's identity is hashed (base, adapter, and tokenizer included) and the result used to bind the source identity to the inference ABI. Among other things, the ABI describes what device the model is on, how it's quantized, what numerical precision it's using, which versions of ML software are relevant, and what backend code is used. The GGUF runtime's identity is also hashed (all deployed shared libraries). Hashes of the stored arrays are kept separate (SHA-256).
 
 ## Files
 
-`studio_paths.CODE_ROOT` contains importable code. `ASSET_ROOT` contains packaged templates, documentation, datasets, and native sources. `data_root()` resolves writable state from `STUDIO_HOME` or the installation default.
+`studio_paths.CODE_ROOT` is where importable code lives. `ASSET_ROOT` is where packaged templates, docs, datasets and native sources live. `data_root()` is where writable state lives, resolved from `STUDIO_HOME` or the installation default.
 
-State includes `workspace/`, `vectors/`, `calibration/`, `paper_reproduction/`, `runs/`, `sessions/`, `cache/`, and `native/runtime/`. None is required in Git. Models are referenced from their existing configured stores.
+The state directory includes `workspace/`, `vectors/`, `calibration/`, `paper_reproduction/`, `runs/`, `sessions/`, `cache/`, and `native/runtime/`. Nothing is required in Git. The models are referenced from where they are already configured to be stored.
 
 ## Recovery
 
-Training manifests pin dataset and configuration contents. Jobs record process creation time and exit status. Native deployment stages a complete runtime before swapping directories and retains the previous runtime. A source seal rejects changed or missing application files before worker startup.
+The training manifests contain the pin dataset and pin configuration. Jobs contain when the process was created and its exit status. Native deployment creates a full runtime, then switches directories and keeps the old runtime. The source seal checks that none of the application's files have changed or are missing before the worker starts.

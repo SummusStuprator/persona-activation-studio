@@ -4,21 +4,21 @@
 
 Windows/Python 3.12: 80 regression tests and all 14 model-free UI routes passed from both source and a regular wheel installation outside the checkout. Checks include local-export dataset construction, input validation, archive/history regressions and documentation links. Dependency consistency, the offline dataset demo and source sealing also passed. Artifact hashes and source identity are recorded in `release.json`.
 
-The release audit checks tracked files, distribution contents and locally reachable Git history for known private-file, credential and workstation-path patterns. A passing pattern scan does not prove absence of every possible private datum.
+The audit performed on release consists of scanning the tracked files, the contents of the distribution, and the locally accessible Git history for patterns that correspond to private files, credentials and workstation paths. A pass on this pattern scan does not of course prove the absence of all possible private data.
 
-The [0.3.3 hosted workflow](https://github.com/SummusStuprator/persona-activation-studio/actions/runs/35859676895) passed all six Windows/Linux Python jobs, Linux native build and Release gate for commit `c57cd2d64f12516370ab12107eea01f0194ef21e`. The 0.3.4 release requires its own successful hosted matrix before publication.
+The [0.3.3 hosted workflow](https://github.com/SummusStuprator/persona-activation-studio/actions/runs/35859676895) has completed all six Windows/Linux Python jobs, as well as the Linux native build and Release gate, for commit `c57cd2d64f12516370ab12107eea01f0194ef21e`. A successful hosted matrix is also required for the 0.3.4 release.
 
-Real X collection, full persona training and CUDA/model inference were not rerun for 0.3.4. Existing hardware/model records below are historical. Numerical training/steering algorithms are unchanged; model-store discovery, input validation, documentation/UI wording, package metadata/resources and release auditing changed. Software verification does not establish a new pain-related scientific result.
+The Real X collection, along with its full persona training and CUDA/model inference, was not re-run for version 0.3.4. The hardware/model records below are from previous runs. The numerical algorithms for training/steering the model are unchanged. What has changed is the way the model-store is searched, inputs are validated, and some wording in the documentation/UI. Also changed are some package metadata/resources and the way the release is audited. None of this software verification constitutes a new scientific result related to pain.
 
 ## Release CI
 
-The release commit is recorded in `release.json`. Its GitHub Actions run contains the installed-wheel results for Windows/Linux and Python 3.11–3.13, the Linux CPU-native build, and the aggregate Release gate.
+The `release.json` commit records the release. The associated GitHub Actions run has the installed-wheel results for Windows/Linux and Python 3.11-3.13, as well as the Linux CPU-native build and the aggregate Release gate.
 
 ## 0.3.2 — 23 September 2026
 
-Windows source: 59 regressions and 14 UI routes passed. Ubuntu 22.04 / Python 3.13: the installed wheel passed 59 regressions and 14 UI routes. The native CUDA generation/intervention/reset test and the actual CUDA NF4 persona sidebar load passed on the Windows test machine.
+Windows - 59 regressions and 14 UI routes passed. Ubuntu 22.04 / Python 3.13 - The installed wheel passed 59 regressions and 14 UI routes. The native CUDA generation/intervention/reset test and the actual CUDA NF4 persona sidebar load passed on the Windows test machine.
 
-The 0.3.3 changes affect packaging, CI, release checks, and documentation. The numerical backend files are unchanged from 0.3.2.
+The changes in 0.3.3 are limited to packaging, CI, release checks and documentation. None of the files in the numerical backends have changed since 0.3.2.
 
 ## 0.3.0
 
@@ -43,6 +43,6 @@ Executed on 22 September 2026.
 | GPU trainer | Two NF4 optimizer steps across 14 quantized layers | Passed |
 | Model-free UI | All 14 destinations | Passed |
 
-The Windows CUDA environment used Torch 2.11.0+cu128, Transformers 4.57.1, PEFT 0.19.1, and bitsandbytes 0.50.0 on an RTX 5070 Laptop GPU. CPU, CUDA BF16, and CUDA NF4 records retain separate runtime identities.
+The Windows CUDA environment for this results in Torch 2.11.0+cu128, Transformers 4.57.1, PEFT 0.19.1 and bitsandbytes 0.50.0 on an RTX 5070 Laptop GPU. The CPU, CUDA BF16 and CUDA NF4 records keep their own separate runtime identities.
 
-The release workflow builds regular packages on Windows/Linux for Python 3.11, 3.12, and 3.13 and includes a Linux CPU-native build. Local commands and hosted workflow executions are recorded separately.
+The release process generates, for each of Python 3.11, 3.12 and 3.13, a Windows and a Linux (CPU native) package. The commands used locally, and the steps performed in the hosted workflow, are documented separately.
